@@ -1,0 +1,14 @@
+---
+- name: Deploy Cineva fullstack app to Kubernetes
+  hosts: local
+  connection: local
+
+  tasks:
+    - name: Apply Kubernetes deployment for Cineva (mysql, backend, frontend)
+      command: kubectl apply -f fullstack-deployment.yaml
+
+    - name: Show Pods
+      command: kubectl get pods
+
+    - name: Show Services
+      command: kubectl get svc
